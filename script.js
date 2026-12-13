@@ -1,6 +1,7 @@
 const MAX_SIZE = 100;
 const PASSES_TO_FULL = 10;
 const INK = "43, 45, 44";
+const ARROWS = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
 const KNOB_ANGLES = { line: -50, shade: 0, colour: 50 };
 
 const toy = document.querySelector("#toy");
@@ -14,6 +15,7 @@ let size = 16;
 let pen = "line";
 let lastCell = null;
 let lastPoint = null;
+let cursor = null;
 
 function makeElement(className) {
   const element = document.createElement("div");
@@ -31,6 +33,13 @@ function makeGrid(newSize) {
   });
   screen.replaceChildren(...rows);
   lastCell = null;
+  moveCursor(rows[Math.floor(size / 2)].children[Math.floor(size / 2)]);
+}
+
+function moveCursor(cell) {
+  cursor?.classList.remove("cursor");
+  cursor = cell;
+  cursor.classList.add("cursor");
 }
 
 const randomColour = () => Array.from({ length: 3 }, () => Math.floor(Math.random() * 256)).join(", ");
@@ -64,6 +73,7 @@ function drawTo(event) {
     if (cell && cell !== lastCell) draw(cell);
     if (cell) lastCell = cell;
   }
+  if (lastCell) moveCursor(lastCell);
   lastPoint = { x: event.clientX, y: event.clientY };
 }
 
@@ -78,6 +88,18 @@ screen.addEventListener("pointerdown", (event) => {
 screen.addEventListener("pointermove", drawTo);
 screen.addEventListener("pointerleave", liftPen);
 screen.addEventListener("pointercancel", liftPen);
+
+screen.addEventListener("keydown", (event) => {
+  const move = ARROWS[event.key];
+  if (!move) return;
+  event.preventDefault();
+  const rows = [...screen.children];
+  const within = (place) => Math.min(Math.max(place, 0), size - 1);
+  const row = within(rows.indexOf(cursor.parentElement) + move[0]);
+  const column = within([...cursor.parentElement.children].indexOf(cursor) + move[1]);
+  moveCursor(rows[row].children[column]);
+  draw(cursor);
+});
 
 document.querySelector("#clear").addEventListener("click", () => {
   makeGrid(size);
