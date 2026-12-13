@@ -1,0 +1,36 @@
+html { overscroll-behavior: none; }
+body { margin: 0; }
+.sk { --red: #c92a2a; --ink: #2b2d2c; font-family: "Fredoka", "Trebuchet MS", sans-serif; font-size: 18px; color: var(--ink); background: #e2eef1; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 12px; box-sizing: border-box; --screen: min(560px, calc(100vw - 72px), max(260px, calc(100vh - 236px))); }
+.sk *, .sk *::before { box-sizing: border-box; }
+.sk .toy { width: calc(var(--screen) + 48px); padding: 16px 24px 20px; border-radius: 32px; background: var(--red); box-shadow: 0 8px 0 #951d1d; color: #fff; }
+.sk .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.sk h1 { margin: 0; font-size: 26px; font-weight: 600; }
+.sk button { font: inherit; cursor: pointer; }
+.sk .new { min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: #fff; color: var(--red); font-weight: 600; white-space: nowrap; }
+.sk .screen { width: var(--screen); height: var(--screen); display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; background: #d3d6d0; box-shadow: inset 0 0 0 4px #951d1d; touch-action: none; cursor: crosshair; }
+.sk .row { flex: 1 1 0; min-height: 0; display: flex; }
+.sk .cell { flex: 1 1 0; min-width: 0; }
+.sk .controls { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+.sk .clear { display: flex; align-items: center; gap: 10px; padding: 0; border: 0; background: none; color: #fff; font-weight: 600; }
+.sk .knob { display: block; width: 72px; height: 72px; flex: none; fill: #fff; transition: transform 260ms cubic-bezier(0.3, 1.4, 0.5, 1); }
+.sk .clear:active .knob { transform: rotate(-40deg); }
+.sk .pens { display: flex; align-items: center; gap: 10px; margin: 0; padding: 0; border: 0; }
+.sk .pen-list { display: flex; gap: 2px; }
+.sk .pen-list label { display: flex; align-items: center; min-height: 44px; padding: 0 8px; border-radius: 10px; font-weight: 500; cursor: pointer; }
+.sk .pen-list input { position: absolute; opacity: 0; pointer-events: none; }
+.sk .pen-list label:has(:checked) { background: #fff; color: var(--red); font-weight: 600; }
+.sk button:focus-visible, .sk label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+.sk .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sk .box { width: min(360px, calc(100vw - 32px)); padding: 24px; border: 0; border-radius: 20px; background: #fff; color: var(--ink); box-shadow: 0 16px 40px rgb(43 45 44 / 0.25); }
+.sk .box::backdrop { background: rgb(226 238 241 / 0.75); }
+.sk .box form { display: flex; flex-direction: column; gap: 10px; }
+.sk .box label { font-size: 22px; font-weight: 600; }
+.sk .box input { width: 100%; height: 56px; padding: 0 16px; border: 0; border-radius: 12px; background: #e9eeec; color: inherit; font: inherit; font-size: 26px; font-variant-numeric: tabular-nums; }
+.sk .box input:focus-visible { outline: 3px solid var(--ink); }
+.sk .box p { margin: 0; min-height: 27px; }
+.sk .box .bad { color: #a11d1d; font-weight: 500; }
+.sk .box .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+.sk .box .actions button { min-height: 48px; padding: 0 18px; border: 0; border-radius: 10px; background: none; color: inherit; font-weight: 600; white-space: nowrap; }
+.sk .box .actions .make { background: var(--red); color: #fff; }
+@media (max-width: 480px) { .sk .toy { padding-left: 18px; padding-right: 18px; width: calc(var(--screen) + 36px); } .sk h1 { font-size: 22px; } .sk .controls { margin-top: 12px; } .sk .knob { width: 52px; height: 52px; } .sk .pens .knob { display: none; } .sk .pen-list label { padding: 0 8px; font-size: 16px; } .sk .clear { gap: 6px; font-size: 16px; } }
+@media (max-width: 350px) { .sk h1 { font-size: 20px; white-space: nowrap; } .sk .new { padding: 0 12px; } .sk .knob { width: 44px; height: 44px; } .sk .clear, .sk .pen-list label { font-size: 15px; } .sk .pen-list { gap: 0; } .sk .pen-list label { padding: 0 5px; } }
